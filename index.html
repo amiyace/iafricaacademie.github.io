@@ -1,322 +1,197 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IAfrica Académie - Devenez Expert en IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    /* --- STYLE CSS --- */
+    .iafrica-wrapper {
+        --primary-orange: #FF7A00;
+        --primary-blue: #002B5B;
+        --accent-turquoise: #00C2A8;
+        --dark-grey: #1E1E1E;
+        --light-grey: #F4F4F4;
+        --white: #FFFFFF;
+        font-family: 'Poppins', sans-serif;
+        line-height: 1.6;
+        color: var(--dark-grey);
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .iafrica-wrapper * {
+        box-sizing: border-box;
+    }
+
+    .iafrica-wrapper h1, .iafrica-wrapper h2, .iafrica-wrapper h3 {
+        line-height: 1.2;
+        margin-bottom: 15px;
+    }
+
+    .iafrica-wrapper h1 { font-size: 2.5rem; font-weight: 700; }
+    .iafrica-wrapper h2 { font-size: 2rem; font-weight: 600; color: var(--primary-blue); margin-top:0; }
+    .iafrica-wrapper h3 { font-size: 1.5rem; font-weight: 600; }
+    .iafrica-wrapper p { margin-bottom: 20px; font-size: 1.1rem; }
+
+    .text-center { text-align: center; }
+
+    /* BOUTONS */
+    .btn-cta {
+        display: inline-block;
+        background: linear-gradient(90deg, var(--primary-orange), #ff9e42);
+        color: var(--white) !important;
+        padding: 18px 35px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 50px;
+        box-shadow: 0 4px 15px rgba(255, 122, 0, 0.4);
+        transition: transform 0.3s ease;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    .btn-cta:hover { transform: translateY(-3px); }
+
+    /* HEADER SIMPLIFIÉ */
+    .custom-header {
+        background-color: var(--primary-blue);
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* HERO */
+    .hero {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, #00152e 100%);
+        color: var(--white);
+        padding: 60px 20px;
+        text-align: center;
+    }
+    .hero h1 { color: var(--white); }
+    .sub-headline { font-size: 1.3rem; margin-bottom: 30px; color: #e0e0e0; }
+
+    /* SECTIONS */
+    .section-block { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    /* SOLUTIONS GRID */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+    .feature-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        border-bottom: 3px solid var(--accent-turquoise);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* PRICING */
+    .pricing-bg { background: var(--primary-blue); color: white; padding: 60px 20px; }
+    .pricing-bg h2 { color: white; }
+    .price-card {
+        background: var(--white);
+        color: var(--dark-grey);
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+    }
+    .price-tag { font-size: 3.5rem; font-weight: 700; color: var(--primary-orange); margin: 10px 0; }
     
-    <style>
-        /* --- VARIABLES & RESET --- */
-        :root {
-            --primary-orange: #FF7A00;
-            --primary-blue: #002B5B;
-            --accent-turquoise: #00C2A8;
-            --dark-grey: #1E1E1E;
-            --light-grey: #F4F4F4;
-            --white: #FFFFFF;
-        }
+    /* FAQ */
+    .faq-item { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .faq-question { font-weight: 700; color: var(--primary-blue); display: block; margin-bottom: 5px;}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    /* MOBILE */
+    @media (max-width: 768px) {
+        .iafrica-wrapper h1 { font-size: 1.8rem; }
+        .iafrica-wrapper h2 { font-size: 1.5rem; }
+        .btn-cta { width: 100%; display: block; text-align: center; }
+    }
+</style>
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: var(--dark-grey);
-            background-color: var(--white);
-        }
+<div class="iafrica-wrapper">
 
-        /* --- TYPOGRAPHY --- */
-        h1, h2, h3 {
-            line-height: 1.2;
-            margin-bottom: 15px;
-        }
+    <div class="custom-header">
+        <h2 style="color:white; margin:0;">IAfrica <span style="color:#00C2A8">Académie</span></h2>
+    </div>
 
-        h1 { font-size: 2.5rem; font-weight: 700; }
-        h2 { font-size: 2rem; font-weight: 600; color: var(--primary-blue); }
-        h3 { font-size: 1.5rem; font-weight: 600; }
-        p { margin-bottom: 20px; font-size: 1.1rem; }
+    <div class="hero">
+        <h1>Ne restez pas spectateur de la révolution technologique.</h1>
+        <p class="sub-headline">Maîtrisez l'IA et boostez votre carrière pour moins de 28 FCFA par jour.</p>
+        <a href="#pricing" class="btn-cta">Je rejoins le Hub Maintenant</a>
+        <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">🚀 Déjà plus de 500 membres actifs</p>
+    </div>
 
-        .highlight { color: var(--primary-orange); }
-        .text-center { text-align: center; }
-
-        /* --- BUTTONS --- */
-        .btn-cta {
-            display: inline-block;
-            background: linear-gradient(90deg, var(--primary-orange), #ff9e42);
-            color: var(--white);
-            padding: 18px 35px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(255, 122, 0, 0.4);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(255, 122, 0, 0.6);
-        }
-
-        /* --- HEADER --- */
-        header {
-            background-color: var(--primary-blue);
-            padding: 15px 5%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        header img {
-            height: 60px; /* Ajustez selon la taille de votre logo */
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #00152e 100%);
-            color: var(--white);
-            padding: 80px 5%;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0,194,168,0.1) 0%, transparent 60%);
-            z-index: 0;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 { margin-bottom: 20px; }
-        .hero .sub-headline { font-size: 1.3rem; margin-bottom: 40px; color: #e0e0e0; }
-
-        /* --- SECTIONS GENERAL --- */
-        section { padding: 60px 5%; }
-        .container { max-width: 1000px; margin: 0 auto; }
-
-        /* --- PROBLEM SECTION --- */
-        .problem { background-color: var(--white); }
-        .problem-box {
-            background: #fff;
-            border-left: 5px solid var(--primary-orange);
-            padding: 20px;
-            margin: 20px 0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-
-        /* --- SOLUTION SECTION --- */
-        .solution { background-color: var(--light-grey); text-align: center; }
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
-        }
-
-        .feature-card {
-            background: var(--white);
-            padding: 30px;
-            border-radius: 15px;
-            text-align: left;
-            border-bottom: 3px solid var(--accent-turquoise);
-            transition: transform 0.3s ease;
-        }
-        
-        .feature-card:hover { transform: translateY(-5px); }
-        .feature-icon { font-size: 2rem; margin-bottom: 15px; display: block; }
-
-        /* --- PRICING SECTION --- */
-        .pricing {
-            background: var(--primary-blue);
-            color: var(--white);
-            text-align: center;
-        }
-
-        .price-card {
-            background: var(--white);
-            color: var(--dark-grey);
-            max-width: 500px;
-            margin: 40px auto;
-            padding: 40px;
-            border-radius: 20px;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .price-tag {
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: var(--primary-orange);
-            margin: 10px 0;
-        }
-        .price-period { font-size: 1.2rem; color: #777; }
-        
-        .price-justification {
-            background: rgba(0, 194, 168, 0.1);
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            font-size: 0.9rem;
-        }
-
-        .payment-methods { margin-top: 20px; font-size: 0.9rem; color: #666; }
-
-        /* --- FAQ SECTION --- */
-        .faq { background-color: var(--white); }
-        .faq-item { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
-        .faq-question { font-weight: 700; color: var(--primary-blue); margin-bottom: 10px; display: block; }
-
-        /* --- FOOTER --- */
-        footer {
-            background-color: var(--dark-grey);
-            color: #888;
-            text-align: center;
-            padding: 40px 5%;
-            font-size: 0.9rem;
-        }
-
-        /* --- RESPONSIVE --- */
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.6rem; }
-            .btn-cta { width: 100%; text-align: center; padding: 15px; }
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <h2 style="color:white;">IAfrica <span style="color:var(--accent-turquoise)">Académie</span></h2>
-    </header>
-
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Ne restez pas spectateur de la révolution technologique.</h1>
-            <p class="sub-headline">Maîtrisez l'Intelligence Artificielle et boostez votre carrière pour moins de 28 FCFA par jour.</p>
-            <a href="#pricing" class="btn-cta">Je rejoins le Hub Maintenant</a>
-            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">🚀 Déjà plus de 500 membres actifs</p>
+    <div class="section-block">
+        <h2 class="text-center">Le monde change. L'Afrique doit avancer.</h2>
+        <div style="background: #fff; border-left: 5px solid #FF7A00; padding: 20px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <p><strong>La réalité brutale de 2025 :</strong> Il y a ceux qui subissent l'IA, et <strong>ceux qui la maîtrisent pour devenir indispensables.</strong></p>
         </div>
-    </section>
+        <p>Le problème ? La plupart des formations coûtent une fortune. Chez <strong>IAfrica Académie</strong>, nous changeons la donne avec une formation 100% pratique et adaptée.</p>
+    </div>
 
-    <section class="problem">
-        <div class="container">
-            <h2 class="text-center">Le monde change. L'Afrique doit avancer.</h2>
-            <p>Aujourd'hui, l'Intelligence Artificielle (ChatGPT, Midjourney, Claude) redéfinit tous les métiers. Le marketing, le secrétariat, le développement, le graphisme... tout évolue.</p>
-            
-            <div class="problem-box">
-                <p><strong>La réalité brutale de 2025 :</strong></p>
-                <p>Il y a ceux qui subissent l'IA et risquent d'être remplacés, et <strong>ceux qui la maîtrisent pour devenir indispensables.</strong></p>
-            </div>
-            
-            <p>Le problème ? La plupart des formations coûtent des centaines de milles francs et sont souvent en anglais. Chez <strong>IAfrica Académie</strong>, nous changeons la donne.</p>
-        </div>
-    </section>
-
-    <section class="solution" id="solution">
-        <div class="container">
-            <h2>Bienvenue dans votre Hub de Formation</h2>
-            <p>Pas de théorie inutile. 100% Pratique. 100% Adapté à nos réalités.</p>
-            
+    <div style="background-color: #F4F4F4;">
+        <div class="section-block text-center">
+            <h2>Bienvenue dans votre Hub</h2>
             <div class="features-grid">
                 <div class="feature-card">
-                    <span class="feature-icon">📚</span>
-                    <h3>Formation Expert Prompting</h3>
-                    <p>Apprenez à "parler" aux IA pour rédiger, analyser et coder à votre place en un temps record.</p>
+                    <div style="font-size:2rem;">📚</div>
+                    <h3>Expert Prompting</h3>
+                    <p>Apprenez à "parler" aux IA pour rédiger et créer à votre place.</p>
                 </div>
                 <div class="feature-card">
-                    <span class="feature-icon">🎨</span>
-                    <h3>Studio Créatif IA</h3>
-                    <p>Générez des images professionnelles pour vos clients ou vos réseaux sociaux sans être graphiste.</p>
+                    <div style="font-size:2rem;">🎨</div>
+                    <h3>Studio Créatif</h3>
+                    <p>Générez des images professionnelles sans être graphiste.</p>
                 </div>
                 <div class="feature-card">
-                    <span class="feature-icon">💼</span>
+                    <div style="font-size:2rem;">💼</div>
                     <h3>IA & Business</h3>
-                    <p>Des stratégies concrètes pour lancer un business ou automatiser vos tâches depuis l'Afrique.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🤝</span>
-                    <h3>Communauté Privée</h3>
-                    <p>Ne restez pas seul. Échangez avec des entrepreneurs et étudiants motivés qui avancent ensemble.</p>
+                    <p>Stratégies concrètes pour lancer un business depuis l'Afrique.</p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="pricing" id="pricing">
-        <div class="container">
-            <h2>Une offre "No-Brainer"</h2>
-            <p>Pourquoi payer 150 000 FCFA ailleurs ?</p>
-            
+    <div class="pricing-bg" id="pricing">
+        <div class="section-block">
+            <h2 class="text-center">Une offre "No-Brainer"</h2>
             <div class="price-card">
-                <p style="text-transform: uppercase; letter-spacing: 2px; font-weight: bold; color: var(--primary-blue);">Accès Annuel Illimité</p>
+                <p style="text-transform: uppercase; font-weight: bold; color: #002B5B;">Accès Annuel Illimité</p>
                 <div class="price-tag">10 000 <span style="font-size: 1.5rem;">FCFA</span></div>
-                <span class="price-period">/ par AN</span>
+                <span style="color:#777">/ par AN</span>
                 
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
                 
-                <div class="price-justification">
+                <div style="background: rgba(0, 194, 168, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; text-align: left;">
                     <strong>Pourquoi ce prix ?</strong><br>
-                    Nous connaissons la réalité africaine. Nous voulons former la plus grande armée de talents numériques du continent. Le prix ne doit pas être un frein.
+                    Nous voulons former la plus grande armée de talents numériques du continent. Le prix ne doit pas être un frein.
                 </div>
 
-                <a href="#" class="btn-cta" style="width: 100%;">Je profite de l'offre</a>
+                <a href="VOTRE_LIEN_DE_PAIEMENT_ICI" class="btn-cta" style="width: 100%;">Je profite de l'offre</a>
                 
-                <div class="payment-methods">
-                    <p style="margin-top: 15px;">Paiement sécurisé via :</p>
-                    <p>Orange Money • Wave • MTN • Carte Bancaire</p>
-                </div>
-            </div>
-            
-            <p><small>Garantie Satisfait ou Remboursé : Rentabilisez votre investissement dès la première semaine.</small></p>
-        </div>
-    </section>
-
-    <section class="faq">
-        <div class="container">
-            <h2 class="text-center" style="margin-bottom: 40px;">Questions Fréquentes</h2>
-            
-            <div class="faq-item">
-                <span class="faq-question">Est-ce que j'ai besoin d'un ordinateur puissant ?</span>
-                <p>Non, un simple smartphone ou un ordinateur de bureau basique suffit pour suivre les cours et utiliser la plupart des IA.</p>
-            </div>
-            
-            <div class="faq-item">
-                <span class="faq-question">Je suis débutant total, est-ce pour moi ?</span>
-                <p>Absolument. Nous commençons par les bases. Le but est de rendre l'IA "facile" et accessible à tous.</p>
-            </div>
-            
-            <div class="faq-item">
-                <span class="faq-question">Comment se passe l'accès après paiement ?</span>
-                <p>L'accès est immédiat. Vous recevrez vos identifiants par email juste après votre inscription.</p>
+                <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">Orange Money • Wave • MTN • Carte Bancaire</p>
             </div>
         </div>
-    </section>
+    </div>
 
-    <footer>
-        <p>&copy; 2025 IAfrica Académie. Tous droits réservés.</p>
-        <p>L’intelligence artificielle à la portée de tous les Africains.</p>
-    </footer>
+    <div class="section-block">
+        <h2 class="text-center">Questions Fréquentes</h2>
+        <div class="faq-item">
+            <span class="faq-question">Besoin d'un ordinateur puissant ?</span>
+            <p>Non, un simple smartphone suffit pour suivre les cours.</p>
+        </div>
+        <div class="faq-item">
+            <span class="faq-question">Je suis débutant ?</span>
+            <p>Oui ! Nous commençons par les bases pour rendre l'IA facile.</p>
+        </div>
+    </div>
 
-</body>
-</html>
+    <div style="background-color: #1E1E1E; color: #888; text-align: center; padding: 30px;">
+        <p>&copy; 2025 IAfrica Académie.</p>
+    </div>
+
+</div>
